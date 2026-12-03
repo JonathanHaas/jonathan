@@ -1,0 +1,61 @@
+{#- One original hamster illustration. Expects `h` with: fur, belly, patch (optional), pose ("seed" | "cheeks" | "sleep" | "hardhat" | "magnifier"). -#}
+<svg viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="{{ h.alt }}">
+  <ellipse cx="120" cy="186" rx="74" ry="8" fill="#000" opacity=".08"/>
+  {# feet #}
+  <ellipse cx="94" cy="180" rx="15" ry="7" fill="#efb3a8"/>
+  <ellipse cx="146" cy="180" rx="15" ry="7" fill="#efb3a8"/>
+  {# ears #}
+  <circle cx="70" cy="66" r="19" fill="{{ h.fur }}"/>
+  <circle cx="70" cy="66" r="10" fill="#efb3a8"/>
+  <circle cx="170" cy="66" r="19" fill="{{ h.fur }}"/>
+  <circle cx="170" cy="66" r="10" fill="#efb3a8"/>
+  {# body #}
+  <ellipse cx="120" cy="122" rx="78" ry="64" fill="{{ h.fur }}"/>
+  {% if h.patch %}<path d="M120 58 C150 58 186 78 194 112 C172 104 150 96 132 112 C124 92 122 74 120 58 Z" fill="{{ h.patch }}"/>{% endif %}
+  {% if h.pose == "cheeks" %}
+  <ellipse cx="60" cy="130" rx="28" ry="25" fill="{{ h.fur }}"/>
+  <ellipse cx="180" cy="130" rx="28" ry="25" fill="{{ h.fur }}"/>
+  {% endif %}
+  <ellipse cx="120" cy="144" rx="50" ry="40" fill="{{ h.belly }}"/>
+  {# eyes #}
+  {% if h.pose == "sleep" %}
+  <path d="M90 104 q8 7 16 0 M134 104 q8 7 16 0" fill="none" stroke="#2a1d14" stroke-width="3" stroke-linecap="round"/>
+  {% else %}
+  <circle cx="98" cy="102" r="6.5" fill="#2a1d14"/><circle cx="96" cy="99.5" r="2.2" fill="#fff"/>
+  <circle cx="142" cy="102" r="6.5" fill="#2a1d14"/><circle cx="140" cy="99.5" r="2.2" fill="#fff"/>
+  {% endif %}
+  {# blush, nose, mouth, whiskers #}
+  <circle cx="{{ 72 if h.pose == 'cheeks' else 84 }}" cy="122" r="9" fill="#f29a8e" opacity=".45"/>
+  <circle cx="{{ 168 if h.pose == 'cheeks' else 156 }}" cy="122" r="9" fill="#f29a8e" opacity=".45"/>
+  <ellipse cx="120" cy="115" rx="5.5" ry="4" fill="#e07f78"/>
+  <path d="M112 121 q8 7 8 0 q0 7 8 0" fill="none" stroke="#2a1d14" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#2a1d14" stroke-width="1.2" stroke-linecap="round" opacity=".45">
+    <line x1="104" y1="116" x2="78" y2="110"/><line x1="104" y1="120" x2="78" y2="122"/>
+    <line x1="136" y1="116" x2="162" y2="110"/><line x1="136" y1="120" x2="162" y2="122"/>
+  </g>
+  {# poses and props #}
+  {% if h.pose == "seed" %}
+  <g transform="rotate(-14 120 146)"><ellipse cx="120" cy="146" rx="8" ry="15" fill="#3d3a36"/><path d="M116 134 L116 158 M120 132 L120 160 M124 134 L124 158" stroke="#d9d3c7" stroke-width="1.4"/></g>
+  {% elif h.pose == "hardhat" %}
+  <path d="M82 64 Q120 14 158 64 Z" fill="#f2c230"/>
+  <path d="M120 30 L120 62" stroke="#e0ad1e" stroke-width="6"/>
+  <rect x="72" y="58" width="96" height="10" rx="5" fill="#e0ad1e"/>
+  {% elif h.pose == "magnifier" %}
+  <line x1="190" y1="152" x2="210" y2="176" stroke="#6b4a2b" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="178" cy="138" r="19" fill="#cfe6f2" fill-opacity=".55" stroke="#6b4a2b" stroke-width="5"/>
+  <path d="M168 130 q5 -7 13 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  {% elif h.pose == "sleep" %}
+  <g fill="#8a7d70" font-family="Jost, system-ui, sans-serif" font-weight="600"><text x="176" y="52" font-size="16">z</text><text x="190" y="36" font-size="22">z</text><text x="208" y="18" font-size="28">Z</text></g>
+  {% endif %}
+  {# paws (drawn last so they hold the props) #}
+  {% if h.pose == "magnifier" %}
+  <ellipse cx="108" cy="150" rx="9" ry="7" fill="#efb3a8"/>
+  <ellipse cx="190" cy="156" rx="9" ry="7" fill="#efb3a8"/>
+  {% elif h.pose == "sleep" %}
+  <ellipse cx="110" cy="160" rx="9" ry="6" fill="#efb3a8"/>
+  <ellipse cx="130" cy="160" rx="9" ry="6" fill="#efb3a8"/>
+  {% else %}
+  <ellipse cx="108" cy="150" rx="9" ry="7" fill="#efb3a8"/>
+  <ellipse cx="132" cy="150" rx="9" ry="7" fill="#efb3a8"/>
+  {% endif %}
+</svg>

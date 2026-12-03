@@ -156,6 +156,19 @@ footer { padding: 36px 0 44px; border-top: 1px solid var(--rule); color: var(--m
 .not-found main { padding: 72px 0 24px; }
 .not-found h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 16px; }
 .not-found p { margin-bottom: 12px; color: var(--muted); }
+.hamsters { margin: 28px 0 8px; }
+.hamster { margin: 0; padding: 28px 24px 22px; background: var(--linen); border: 1px solid var(--rule); border-left: 6px solid var(--walnut); border-radius: 4px; display: flex; align-items: center; gap: 28px; }
+.hamster[hidden] { display: none; }
+.hamster svg { flex: none; width: 200px; height: auto; }
+.hamster figcaption { color: var(--ink); font-size: 1.1rem; max-width: 34ch; }
+.hamster figcaption b { display: block; font: 500 1.35rem var(--display); color: var(--walnut-dark); margin-bottom: 4px; }
+.not-found-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.not-found-actions .cv { margin-top: 0; }
+.next-hamster { background: none; border: 1px solid var(--walnut); color: var(--walnut); border-radius: 4px; padding: 11px 20px; font: 500 1rem var(--display); letter-spacing: .04em; cursor: pointer; }
+.next-hamster[hidden] { display: none; }
+.next-hamster:hover { background: var(--walnut); color: var(--linen); }
+.next-hamster:focus-visible { outline: 2px solid var(--walnut); outline-offset: 3px; }
+@media (max-width: 620px) { .hamster { flex-direction: column; text-align: center; gap: 12px; } .hamster svg { width: 180px; } }
 
 /* Responsive and print --------------------------------------------------- */
 @media (max-width: 620px) { header.top { align-items: flex-start; flex-direction: column; } nav { gap: 12px; } }

@@ -267,6 +267,16 @@ test("every page gets the same generated header and footer", async () => {
   assert.equal(footerOf(html), footer);
 });
 
+test("the 404 page rotates through hamsters", async () => {
+  const html = await (await call("/nope", "text/html")).text();
+  const figures = html.match(/<figure class="hamster"[^>]*>/g) || [];
+  assert.ok(figures.length >= 4, "several hamsters");
+  assert.equal(figures.filter((f) => !f.includes("hidden")).length, 1, "one shows without JavaScript");
+  assert.match(html, /<script src="\/hamsters\.js" defer><\/script>/);
+  assert.doesNotMatch(html, /<script>/, "no inline scripts (CSP)");
+  assert.ok(read("hamsters.js").includes("next-hamster"));
+});
+
 test("Markdown responses don't get the HTML layout", async () => {
   const md = await (await call("/", "text/markdown")).text();
   assert.doesNotMatch(md, /<header/);
