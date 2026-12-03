@@ -1,11 +1,11 @@
 <footer>
   <div class="footer-row">
   <span class="footer-links">
-    <a href="{% if lang == 'es' %}/es/{% elif lang == 'zh' %}/zh/{% else %}/{% endif %}" aria-label="{% if lang == 'es' %}Inicio{% elif lang == 'zh' %}首页{% else %}Home{% endif %}">🏠</a> ·
-    <a href="{% if lang == 'es' %}/es/about/{% elif lang == 'zh' %}/zh/about/{% else %}/about/{% endif %}">{% if lang == "es" %}Acerca de{% elif lang == "zh" %}关于{% else %}About{% endif %}</a> ·
-    <a href="{% if lang == 'es' %}/es/contact/{% elif lang == 'zh' %}/zh/contact/{% else %}/contact/{% endif %}">{% if lang == "es" %}Contacto{% elif lang == "zh" %}联系{% else %}Contact{% endif %}</a> ·
-    <a href="{% if lang == 'es' %}/es/privacy/{% elif lang == 'zh' %}/zh/privacy/{% else %}/privacy/{% endif %}">{% if lang == "es" %}Privacidad{% elif lang == "zh" %}隐私{% else %}Privacy{% endif %}</a> ·
-    <a href="{% if lang == 'es' %}/es/credits/{% elif lang == 'zh' %}/zh/credits/{% else %}/credits/{% endif %}">{% if lang == "es" %}Créditos{% elif lang == "zh" %}致谢{% else %}Credits{% endif %}</a>
+    <a href="/" aria-label="Home">🏠</a> ·
+    <a href="/about/">About</a> ·
+    <a href="/contact/">Contact</a> ·
+    <a href="/privacy/">Privacy</a> ·
+    <a href="/credits/">Credits</a>
   </span>
   <span class="social-links">
     <a href="https://www.linkedin.com/in/jonathan-haas-8728328/" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn">
@@ -20,7 +20,7 @@
   </span>
   </div>
   <div class="footer-row footer-meta">
-  <span>{% if lang == "es" %}Hecho con ❤️ en Filadelfia{% elif lang == "zh" %}用❤️制作于费城{% else %}Made with ❤️ in Philadelphia{% endif %} · © {{ build.year }}</span>
-  <a class="back-to-top" href="#top">{% if lang == "es" %}Volver arriba{% elif lang == "zh" %}返回顶部{% else %}Back to top{% endif %}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+  <span>Made with ❤️ in Philadelphia · © {{ build.year }}</span>
+  <a class="back-to-top" href="#top">Back to top<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
   </div>
 </footer>

@@ -1,0 +1,57 @@
+---
+permalink: index.md
+layout: false
+eleventyExcludeFromCollections: true
+---
+# {{ site.name | safe }}
+
+Director, Web Development, University Communications at the University of Pennsylvania.
+
+## {{ home.heading | safe }}
+
+{{ home.lede | safe }}
+
+- [Download CV (PDF)]({{ site.url | safe }}{{ site.cvPdf | safe }})
+- [CV in Markdown]({{ site.url | safe }}/cv.md)
+
+## About
+{% for para in home.about %}
+{{ para | safe }}
+{% endfor %}
+## Experience
+
+### {{ cv.main.name | safe }} ({{ cv.main.city | safe }}, {{ cv.main.dates | safe }})
+{% for role in cv.main.roles %}
+- {{ role.position | safe }} ({{ role.dates | safe }})
+{%- endfor %}
+
+Highlights:
+{% for point in cv.main.highlights %}
+- {{ point | safe }}
+{%- endfor %}
+
+### Earlier experience
+{% for job in cv.earlier %}
+- {{ job.name | safe }}, {{ job.position | safe }} ({{ job.dates | safe }})
+{%- endfor %}
+
+## Skills
+{% for skill in cv.skills %}
+- **{{ skill.name | safe }}:** {{ skill.text | safe }}
+{%- endfor %}
+
+## Education
+{% for school in cv.education %}
+{{ school.title | safe }}, {{ school.institution | safe }} ({{ school.dates | safe }})
+{%- endfor %}
+
+## {{ home.sayHi.heading | safe }}
+
+{{ home.sayHi.text | safe }}
+
+- Email: [{{ site.email | safe }}](mailto:{{ site.email | safe }})
+{%- for p in site.profiles %}
+- [{{ p.name | safe }}]({{ p.url | safe }})
+{%- endfor %}
+
+For agents: see [llms.txt]({{ site.url | safe }}/llms.txt) and the [sitemap]({{ site.url | safe }}/sitemap.xml).

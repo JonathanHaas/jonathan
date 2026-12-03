@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+{#- Layout for the Markdown pages in content/. -#}
+<main id="main" tabindex="-1">
+  <h1>{{ title }}</h1>
+  {%- if lede %}
+  <p class="lede">{{ lede }}</p>
+  {%- endif %}
+  {{ content | safe }}
+  {%- if note %}
+  <p class="page-note">{{ note | mdInline | safe }}</p>
+  {%- endif %}
+</main>

@@ -9,6 +9,7 @@
     "test": "npm run build && node --test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "latest"
+    "@11ty/eleventy": "latest",
+    "markdown-it": "^14.3.3"
   }
 }

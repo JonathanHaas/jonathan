@@ -1,0 +1,23 @@
+---
+permalink: sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all | sort(false, true, "url") %}{% if item.url and item.url.endsWith("/") and not item.data.noindex %}
+  <url>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    <lastmod>{{ item.date.toISOString().slice(0, 10) }}</lastmod>
+  </url>
+{%- endif %}{% endfor %}
+  <url>
+    <loc>{{ site.url }}/cv.md</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}/resume.json</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}{{ site.cvPdf }}</loc>
+  </url>
+</urlset>

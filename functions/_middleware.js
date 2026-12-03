@@ -3,7 +3,9 @@
 // - GET /?mode=agent returns a structured JSON description for agents.
 // - GET /resume.json returns the CV as JSON Resume, with CORS open for reads.
 // - GET / with Accept preferring application/json returns resume.json.
+// - GET /about/ (or any Markdown page) with Accept preferring text/markdown returns /about.md.
 // - Any 404 requested with Accept preferring text/markdown returns a short Markdown error.
+// - Old Spanish and Chinese addresses (/es/..., /zh/...) redirect to the English page.
 // - Browsers (Accept: text/html) get the Eleventy-generated static site.
 
 const MARKDOWN = "text/markdown; charset=utf-8";
@@ -77,6 +79,14 @@ export async function onRequest(context) {
   if (method !== "GET" && method !== "HEAD") return next();
 
   const url = new URL(request.url);
+
+  // The site used to have /es/ and /zh/ translations; send those links to the English page.
+  const oldTranslation = url.pathname.match(/^\/(?:es|zh)(\/.*)?$/);
+  if (oldTranslation) {
+    const target = new URL(oldTranslation[1] || "/", url);
+    return new Response(null, { status: 301, headers: { Location: target.pathname + url.search } });
+  }
+
   const wantsMarkdown = prefersMarkdown(request.headers.get("Accept"));
   const isHome = url.pathname === "/" || url.pathname === "/index.html";
 
@@ -117,6 +127,18 @@ export async function onRequest(context) {
     }
   }
 
+  // /about/ -> /about.md for clients that ask for Markdown.
+  const pageMatch = url.pathname.match(/^\/([a-z0-9-]+)\/$/);
+  if (pageMatch && wantsMarkdown) {
+    const asset = await env.ASSETS.fetch(new URL(`/${pageMatch[1]}.md`, url));
+    if (asset.ok) {
+      return new Response(method === "HEAD" ? null : asset.body, {
+        status: 200,
+        headers: { "Content-Type": MARKDOWN, Vary: "Accept", "Cache-Control": "no-cache", "Content-Location": `/${pageMatch[1]}.md` },
+      });
+    }
+  }
+
   const response = await next();
 
   if (response.status === 404 && wantsMarkdown) {
@@ -126,6 +148,6 @@ export async function onRequest(context) {
     });
   }
 
-  if (isHome || response.status === 404) return addVaryAccept(response);
+  if (isHome || pageMatch || response.status === 404) return addVaryAccept(response);
   return response;
 }

@@ -1,0 +1,56 @@
+---
+permalink: 404.html
+layout: base.njk
+title: Page not found
+noindex: true
+bodyClass: interior not-found
+hamsters:
+  - name: Biscuit
+    pose: seed
+    fur: "#d9a066"
+    belly: "#f7e6cf"
+    alt: "Illustration of Biscuit, a golden hamster holding a sunflower seed."
+    caption: "Biscuit searched everywhere for this page. She found a sunflower seed instead."
+  - name: Pip
+    pose: cheeks
+    fur: "#a39a93"
+    belly: "#ece6df"
+    alt: "Illustration of Pip, a grey hamster with very full cheeks."
+    caption: "Pip may have stuffed this page in his cheeks. We're looking into it."
+  - name: Waffles
+    pose: sleep
+    fur: "#f3e7d6"
+    belly: "#fffaf2"
+    patch: "#c98d55"
+    alt: "Illustration of Waffles, a cream-and-caramel hamster, fast asleep."
+    caption: "Waffles was supposed to be guarding this page. Waffles was napping."
+  - name: Mochi
+    pose: hardhat
+    fur: "#7a5a44"
+    belly: "#f4eee6"
+    alt: "Illustration of Mochi, a brown hamster wearing a yellow hard hat."
+    caption: "Mochi is still building this page. Please pardon the sawdust."
+  - name: Nugget
+    pose: magnifier
+    fur: "#e0884a"
+    belly: "#f8e4cf"
+    alt: "Illustration of Nugget, an orange hamster peering through a magnifying glass."
+    caption: "Nugget is on the case. Nugget has not cracked it."
+---
+<main id="main" tabindex="-1">
+  <h1>Sorry, we couldn't find that page.</h1>
+  <p>There's nothing at this address, but one of the site's hamsters would like to say hello.</p>
+  <div class="hamsters" aria-live="polite">
+    {%- for h in hamsters %}
+    <figure class="hamster"{% if not loop.first %} hidden{% endif %}>
+      {% include "hamster.njk" %}
+      <figcaption><b>Meet {{ h.name }}.</b> {{ h.caption }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  <p class="not-found-actions">
+    <a class="cv" href="/">Go to the homepage</a>
+    <button class="next-hamster" id="next-hamster" type="button" hidden>Meet another hamster</button>
+  </p>
+</main>
+<script src="/hamsters.js" defer></script>
