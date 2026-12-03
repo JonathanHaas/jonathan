@@ -234,28 +234,37 @@ test("Eleventy renders one shared header and footer on the homepage", async () =
   const html = await (await call("/", "text/html")).text();
   assert.match(html, /<header class="top">/);
   assert.match(html, /<footer>/);
-  assert.match(html, /Made in Fishtown, Philadelphia/);
+  assert.match(html, /Made with ❤️ in Philadelphia/);
+  assert.match(html, /<a class="back-to-top" href="#top">Back to top/);
+  assert.match(html, /<body id="top"/);
   assert.equal(html.match(/<header/g).length, 1);
   assert.equal(html.match(/<footer/g).length, 1);
 });
 
 test("every page gets the same generated header and footer", async () => {
   const home = await (await call("/", "text/html")).text();
-  const header = home.match(/<header[\s\S]*?<\/header>/)?.[0];
-  const footer = home.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+  // The header marks the current page and points the language switch at this
+  // page's translations, so compare it with those per-page parts taken out.
+  const headerOf = (html) =>
+    html.match(/<header[\s\S]*?<\/header>/)?.[0]
+      .replace(/ aria-current="[^"]*"/g, "")
+      .replace(/<nav class="lang-switch"[\s\S]*?<\/nav>/, "");
+  const footerOf = (html) => html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+  const header = headerOf(home);
+  const footer = footerOf(home);
   assert.ok(header && footer);
 
   for (const path of ["/about/", "/contact/", "/privacy/"]) {
     const html = await (await call(path, "text/html")).text();
-    assert.ok(html.includes(header), path);
-    assert.ok(html.includes(footer), path);
+    assert.equal(headerOf(html), header, path);
+    assert.equal(footerOf(html), footer, path);
   }
 
   const missing = await call("/nope", "text/html");
   assert.equal(missing.status, 404);
   const html = await missing.text();
-  assert.ok(html.includes(header));
-  assert.ok(html.includes(footer));
+  assert.equal(headerOf(html), header);
+  assert.equal(footerOf(html), footer);
 });
 
 test("Markdown responses don't get the HTML layout", async () => {
@@ -267,8 +276,11 @@ test("Markdown responses don't get the HTML layout", async () => {
 test("every HTML source uses the Eleventy header and footer includes", () => {
   for (const f of ["index.html", "404.html", "about/index.html", "contact/index.html", "privacy/index.html"]) {
     const src = readSource(f);
-    assert.match(src, /{% include "header\.njk" %}/, f);
-    assert.match(src, /{% include "footer\.njk" %}/, f);
+    // Pages either use the shared base.njk layout (which includes both) or include them directly.
+    if (!/^---[\s\S]*?\nlayout: base\.njk\n[\s\S]*?---/.test(src)) {
+      assert.match(src, /{% include "header\.njk" %}/, f);
+      assert.match(src, /{% include "footer\.njk" %}/, f);
+    }
     assert.doesNotMatch(src, /<header/, f);
     assert.doesNotMatch(src, /<footer/, f);
   }

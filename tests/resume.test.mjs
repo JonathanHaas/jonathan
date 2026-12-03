@@ -63,7 +63,8 @@ test("resume.json keeps private details out", () => {
 });
 
 test("resume.json agrees with the homepage JSON-LD", () => {
-  const html = readSource("index.html");
+  // JSON-LD is rendered from _includes/jsonld.njk, so check the built page.
+  const html = readBuilt("index.html");
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   const person = graph.find((n) => n["@type"] === "ProfilePage").mainEntity;
   assert.equal(resume.basics.name, person.name);
