@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
     "robots.txt",
     "site.css",
     "theme.js",
+    "hamsters.js",
     "fonts/",
   ];
 
