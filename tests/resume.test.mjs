@@ -91,7 +91,7 @@ test("work entries group by employer with years only", () => {
 });
 
 test("the homepage CV sections come from resume.json", () => {
-  const src = readSource("index.html");
+  const src = readSource("content/index.njk");
   // The source holds template tags, not CV text, so resume.json is the one place to edit.
   for (const text of ["Galaxy Systems", "Senior Web Developer", "Tailscale</p>"]) assert.ok(!src.includes(text), text);
 

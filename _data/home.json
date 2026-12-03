@@ -1,0 +1,13 @@
+{
+  "_note": "Homepage wording. Used by both the homepage and /index.md. The CV sections come from resume.json.",
+  "heading": "Hi, I'm Jonathan.",
+  "lede": "I run web development for University Communications at the University of Pennsylvania. Twenty-five years in software, thirteen at Penn, and still the guy who'd rather fix the server than schedule a meeting about it.",
+  "about": [
+    "I started at Penn as a senior developer in 2013 and now direct web development in University Communications. I manage the communications side of Penn's websites, from Penn Today and the flagship site to the sites that fall under the President's Center.",
+    "My job is part strategy, part plumbing: hosting, deployments, accessibility, and translating between editorial teams, leadership and engineers. I still write code, because that's the fun part."
+  ],
+  "sayHi": {
+    "heading": "Say hi",
+    "text": "Happy to talk web platforms, digital teams, or where to get a good sandwich in Fishtown."
+  }
+}
