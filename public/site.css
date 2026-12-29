@@ -201,3 +201,29 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 ::view-transition-new(root) { animation: 120ms ease-in both fade-in; }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Consent banner --------------------------------------------------------- */
+#consent-banner {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--linen); border-top: 1px solid var(--rule);
+  padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  font: 0.875rem/1.4 var(--body);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+#consent-banner[hidden] { display: none; }
+#consent-banner p { margin: 0; color: var(--muted); flex: 1; min-width: 200px; }
+.consent-actions { display: flex; gap: 8px; flex-shrink: 0; }
+#consent-accept {
+  background: var(--moss); color: var(--linen); border: none; border-radius: 4px;
+  padding: 6px 18px; font: 500 0.875rem var(--display); letter-spacing: .05em;
+  cursor: pointer; transition: background 0.15s;
+}
+#consent-accept:hover { background: var(--walnut); }
+#consent-accept:focus-visible { outline: 2px solid var(--walnut); outline-offset: 3px; }
+#consent-decline {
+  background: none; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px;
+  padding: 6px 18px; font: 500 0.875rem var(--display); letter-spacing: .05em;
+  cursor: pointer; transition: border-color 0.15s, color 0.15s;
+}
+#consent-decline:hover { border-color: var(--muted); color: var(--ink); }
+#consent-decline:focus-visible { outline: 2px solid var(--walnut); outline-offset: 3px; }

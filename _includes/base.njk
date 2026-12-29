@@ -53,7 +53,14 @@
   {{ content | safe }}
   {% include "footer.njk" %}
 </div>
+<div id="consent-banner" hidden role="dialog" aria-label="Analytics notice" aria-live="polite">
+  <p>This site uses <a href="/privacy/">privacy-respecting analytics</a> — cookieless, no personal data collected.</p>
+  <div class="consent-actions">
+    <button id="consent-accept">Accept</button>
+    <button id="consent-decline">Decline</button>
+  </div>
+</div>
 <script src="/theme.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "29aa361a3730478cb7a28d10045ec780"}'></script>
+<script src="/consent.js"></script>
 </body>
 </html>
